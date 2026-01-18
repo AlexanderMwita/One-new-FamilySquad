@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Connect Pro</title>
+    <style>
+        :root {
+            --bg-maziwa: #fdfcf0; /* Rangi ya maziwa */
+            --kijivu-safi: #f4f4f4;
+            --text-dark: #333;
+            --primary: #2c3e50;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-maziwa); color: var(--text-dark); margin: 0; }
+        
+        /* Nav & Menu */
+        header { background: white; padding: 15px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .menu-btn { font-size: 24px; cursor: pointer; margin-right: 15px; background: none; border: none; }
+        
+        /* Announcements */
+        #announcement-section { background: #fff3cd; border-left: 5px solid #ffc107; padding: 10px; margin: 15px; border-radius: 4px; display: none; }
+
+        .container { max-width: 800px; margin: auto; padding: 10px; }
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        
+        /* Table Style */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background: var(--kijivu-safi); }
+
+        /* Sidebar */
+        #members-sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: white; z-index: 1001; transition: 0.4s; padding: 20px; box-shadow: 5px 0 15px rgba(0,0,0,0.1); }
+        .member-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .member-img { width: 40px; height: 40px; border-radius: 50%; margin-right: 15px; background: #eee; }
+
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .btn-main { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="members-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Members List</h3>
+            <button onclick="toggleMenu()" style="border:none; background:none; font-size:20px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="members-list"></div>
+    </div>
+
+    <header>
+        <button class="menu-btn" onclick="toggleMenu()">&#9776;</button> <h2 style="margin:0; font-size: 18px;">Family Dashboard</h2>
+    </header>
+
+    <div id="auth-container" class="container" style="text-align:center; margin-top:100px;">
+        <div class="card">
+            <h2>Karibu Kwenye Family Platform</h2>
+            <button onclick="ingiaNaGoogle()" class="btn-main">Ingia na Google</button>
+        </div>
+    </div>
+
+    <div id="main-app" class="container" style="display:none;">
+        
+        <div id="announcement-section">
+            <strong>📢 Tangazo:</strong> <span id="ann-text"></span>
+        </div>
+
+        <div class="card">
+            <h3>📅 Ratiba ya Matukio</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tukio</th>
+                        <th>Tarehe</th>
+                        <th>Mhusika</th>
+                    </tr>
+                </thead>
+                <tbody id="calendar-table-body"></tbody>
+            </table>
+            <hr>
+            <h4>Ongeza Tukio</h4>
+            <input type="text" id="event-title" placeholder="Jina la Tukio">
+            <input type="date" id="event-date">
+            <button onclick="hifadhiTukio()" class="btn-main">Hifadhi Tukio</button>
+        </div>
+
+        <div class="card">
+            <h3>💰 Mambo ya Fedha</h3>
+            <div style="background: var(--kijivu-safi); padding: 15px; border-radius: 8px; text-align:center;">
+                <small>Salio la Akiba</small>
+                <h2 id="salio-namba">Tsh 0</h2>
+            </div>
+            <input type="number" id="kiasi" placeholder="Weka Kiasi">
+            <button onclick="hifadhiTaarifa()" class="btn-main">Sasisha Salio</button>
+        </div>
+
+        <div class="card">
+            <h3>💬 Mawasiliano</h3>
+            <div id="chat-box" style="height:200px; overflow-y:auto; margin-bottom:10px; border:1px solid #eee; padding:10px;"></div>
+            <input type="text" id="chat-input" placeholder="Andika ujumbe...">
+            <button onclick="tumaUjumbe()" class="btn-main">Tuma</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
